@@ -1,26 +1,286 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────────────────
+   Tokens.
+
+   Dark is the default — it is `:root`, not a media query — and the toggle
+   writes `data-theme` on <html>. There is exactly one accent, and it is a
+   signal colour, not a text colour: it fills, rules, marks and highlights.
+   Small accent-coloured text is a dark-mode-only affordance, which is why
+   `--accent-text` collapses to ink in light mode instead of going olive.
+   ───────────────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #08090a;
+  --raise: #0e1013;
+  --raise-2: #16191d;
+  --text: #f2f3f4;
+  /* Bright enough to read paragraphs by. The old #878C95 passed AA on paper
+     and still felt like squinting on a page this dark; this sits near 8:1. */
+  --muted: #a3aab4;
+  --line: rgba(236, 237, 239, 0.14);
+  --line-strong: rgba(236, 237, 239, 0.3);
+
+  --accent: #ccff00;
+  --accent-fg: #0a0b0c;
+  --accent-text: #ccff00;
+  --accent-soft: rgba(204, 255, 0, 0.14);
+
+  color-scheme: dark;
 }
 
+:root[data-theme="light"] {
+  --ground: #f4f4f2;
+  --raise: #ffffff;
+  --raise-2: #ececea;
+  --text: #14161a;
+  --muted: #5c6169;
+  --line: rgba(20, 22, 26, 0.12);
+  --line-strong: rgba(20, 22, 26, 0.26);
+
+  --accent: #ccff00;
+  --accent-fg: #0a0b0c;
+  --accent-text: #14161a;
+  --accent-soft: rgba(140, 175, 0, 0.16);
+
+  color-scheme: light;
+}
+
+/* Resolve the tokens into Tailwind utilities: `bg-ground`, `text-muted`,
+   `border-line`, `bg-accent`, and so on. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-raise: var(--raise);
+  --color-raise-2: var(--raise-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--ground);
+    /* The theme swap is a page-wide colour change; without this it snaps. */
+    transition: background-color 0.5s ease;
+  }
+  body {
+    text-rendering: optimizeLegibility;
+    /* Do NOT move this to <html>, and do not change it to `clip`.
+       While <html> stays `overflow: visible`, this value propagates to the
+       viewport and body itself computes back to `visible` — so body is not a
+       scroll container and `position: sticky` inside it still works. Putting
+       any non-visible overflow on <html> stops that propagation, makes body a
+       real scroll container, and silently breaks every sticky product scene.
+       The actual fix for a stray full-bleed element is to stop it bleeding
+       past the page gutter, not to clip the document. */
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  /* Display type is a tight grotesk in sentence case. Deliberately not the
+     all-caps slab of a marketing site — this is an engineer's portfolio.
+
+     `.font-display` is in the selector so display type set on a link or a span
+     — the contact address, the "next project" line, the mobile menu — gets the
+     same weight and tracking as a heading. Only one weight of Inter Tight is
+     loaded, so anything reaching for the family without asking for 600 would
+     otherwise land on a synthesised 400. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display-face), sans-serif;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    line-height: 0.94;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Mono label: the site's connective tissue. Section indices, tags,
+   metadata, filter names — anything that is machine-ish rather than prose. ── */
+.mono-label {
+  font-family: var(--font-mono-face), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ── Line-mask reveal: the primary entrance ───────────────────────────────
+   A line of display type sits inside its own overflow-hidden box and slides
+   up. The resting state lives here, in CSS, so the pre-hydration markup is
+   already hidden and nothing flashes. `MaskReveal` animates it. ── */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  /* Descenders get clipped by the mask box otherwise — g, y, p on a tight
+     line-height sit below the box. Pad down, pull back up. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask-line > span {
+  display: block;
+  will-change: transform;
+  transform: translateY(105%);
+}
+.no-motion .mask-line > span {
+  transform: none;
+}
+
+/* ── Link underline sweep ── */
+.sweep {
+  position: relative;
+  display: inline-block;
+}
+.sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.14em;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sweep:hover::after,
+.sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ── Button: fills from the bottom on hover. No radius anywhere on this
+   site except the cursor and the theme switch. ── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-mono-face), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.btn-accent::before {
+  background: var(--text);
+  transform: translateY(101%);
+}
+.btn-accent:hover,
+.btn-accent:focus-visible {
+  color: var(--ground);
+  border-color: var(--text);
+}
+
+/* ── Hairline rule used between every section and list row ── */
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--line);
+}
+
+/* ── Lenis ── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── The live field (components/FieldCanvas.tsx) ──────────────────────────
+   `gl-field` lands on <html> only once a WebGL2 context is up and the loop is
+   actually running. The static fallback grid retires on that class and not a
+   moment sooner, so a device without WebGL2 keeps a finished-looking page. ── */
+.static-field {
+  transition: opacity 0.8s ease;
+}
+.gl-field .static-field {
+  opacity: 0 !important;
+}
+
+/* Hide the native cursor only once the custom one is live, and only on
+   pointer-fine devices. Set by Cursor.tsx. */
+.has-cursor,
+.has-cursor a,
+.has-cursor button,
+.has-cursor [role="button"] {
+  cursor: none;
+}
+
+/* ── Reduced motion: every animation resolves to its finished state ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+  .mask-line > span {
+    transform: none !important;
+  }
+  .btn::before,
+  .sweep::after {
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

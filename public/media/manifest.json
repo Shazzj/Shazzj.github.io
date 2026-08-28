@@ -1,0 +1,258 @@
+[
+  {
+    "key": "mysecuresend/encryption",
+    "natural": [
+      1440,
+      338
+    ],
+    "variants": [
+      {
+        "width": 1440,
+        "height": 338,
+        "src": "/media/mysecuresend/encryption-1440.webp"
+      },
+      {
+        "width": 800,
+        "height": 188,
+        "src": "/media/mysecuresend/encryption-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "mysecuresend/features",
+    "natural": [
+      2048,
+      1922
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 1502,
+        "src": "/media/mysecuresend/features-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 751,
+        "src": "/media/mysecuresend/features-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "mysecuresend/hero",
+    "natural": [
+      2880,
+      1528
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 849,
+        "src": "/media/mysecuresend/hero-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 424,
+        "src": "/media/mysecuresend/hero-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "mysecuresend/how-it-works",
+    "natural": [
+      2880,
+      978
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 543,
+        "src": "/media/mysecuresend/how-it-works-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 272,
+        "src": "/media/mysecuresend/how-it-works-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "mysecuresend/industries",
+    "natural": [
+      2048,
+      1230
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 961,
+        "src": "/media/mysecuresend/industries-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 480,
+        "src": "/media/mysecuresend/industries-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "mysecuresend/outlook-plugin",
+    "natural": [
+      1696,
+      860
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 811,
+        "src": "/media/mysecuresend/outlook-plugin-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 406,
+        "src": "/media/mysecuresend/outlook-plugin-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "personal/desk",
+    "natural": [
+      360,
+      360
+    ],
+    "variants": [
+      {
+        "width": 360,
+        "height": 360,
+        "src": "/media/personal/desk-360.webp"
+      }
+    ]
+  },
+  {
+    "key": "personal/graduation",
+    "natural": [
+      1477,
+      985
+    ],
+    "variants": [
+      {
+        "width": 1477,
+        "height": 985,
+        "src": "/media/personal/graduation-1477.webp"
+      },
+      {
+        "width": 800,
+        "height": 534,
+        "src": "/media/personal/graduation-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "personal/suit",
+    "natural": [
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "width": 768,
+        "height": 1024,
+        "src": "/media/personal/suit-768.webp"
+      }
+    ]
+  },
+  {
+    "key": "stickit/app-dashboard",
+    "natural": [
+      900,
+      1482
+    ],
+    "variants": [
+      {
+        "width": 900,
+        "height": 1482,
+        "src": "/media/stickit/app-dashboard-900.webp"
+      },
+      {
+        "width": 480,
+        "height": 790,
+        "src": "/media/stickit/app-dashboard-480.webp"
+      }
+    ]
+  },
+  {
+    "key": "stickit/features",
+    "natural": [
+      2880,
+      2806
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 1559,
+        "src": "/media/stickit/features-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 779,
+        "src": "/media/stickit/features-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "stickit/hero",
+    "natural": [
+      2880,
+      1762
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 979,
+        "src": "/media/stickit/hero-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 489,
+        "src": "/media/stickit/hero-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "stickit/how-it-works",
+    "natural": [
+      2880,
+      1800
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 1000,
+        "src": "/media/stickit/how-it-works-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 500,
+        "src": "/media/stickit/how-it-works-800.webp"
+      }
+    ]
+  },
+  {
+    "key": "stickit/who-its-for",
+    "natural": [
+      2880,
+      1696
+    ],
+    "variants": [
+      {
+        "width": 1600,
+        "height": 942,
+        "src": "/media/stickit/who-its-for-1600.webp"
+      },
+      {
+        "width": 800,
+        "height": 471,
+        "src": "/media/stickit/who-its-for-800.webp"
+      }
+    ]
+  }
+]

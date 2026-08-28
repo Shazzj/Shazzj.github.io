@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ── Not for a public repo ─────────────────────────────────────────────────
+# 76MB of generated review PNGs; regenerate with `npm run screenshots`.
+/screenshots/
+# Raw personal photos and the resume source. The optimised copies the site
+# actually serves live in public/media and public/, which ARE committed.
+/photostouse/
